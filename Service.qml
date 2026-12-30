@@ -35,8 +35,16 @@ Item {
   }
 
   function entryFor(config) {
-    var sections = ["left", "center", "right"]
+    var sections = Array.isArray(Util.barSections)
+      ? Util.barSections.slice()
+      : ["left", "centerBegin", "center", "centerEnd", "right", "tray"]
     var layout = Util.isPlainObject(config.bar) ? config.bar.layout : null
+    if (Util.isPlainObject(layout)) {
+      var extra = Object.keys(layout)
+      for (var k = 0; k < extra.length; k++) {
+        if (sections.indexOf(extra[k]) === -1) sections.push(extra[k])
+      }
+    }
     for (var s = 0; s < sections.length; s++) {
       var list = Util.isPlainObject(layout) ? layout[sections[s]] : null
       if (!Array.isArray(list)) continue
