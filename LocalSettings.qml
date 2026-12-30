@@ -27,8 +27,14 @@ Item {
   // only when the id isn't found there (see shell.qml). This mirrors that
   // same lookup order, or every read misses the entry and finds only {}.
   function findEntry(parsed) {
-    var sections = ["left", "center", "right"]
+    var sections = ["left", "centerBegin", "center", "centerEnd", "right", "tray"]
     var layout = parsed && parsed.bar ? parsed.bar.layout : null
+    if (layout && typeof layout === "object") {
+      var extra = Object.keys(layout)
+      for (var k = 0; k < extra.length; k++) {
+        if (sections.indexOf(extra[k]) === -1) sections.push(extra[k])
+      }
+    }
     for (var s = 0; s < sections.length; s++) {
       var list = layout ? layout[sections[s]] : null
       if (!Array.isArray(list)) continue
